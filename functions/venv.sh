@@ -1,9 +1,23 @@
 red="${esc}[38;5;9m"
+cyan="${esc}[38;5;14m"
 murasaki="${esc}[38;5;135m"
 nocolor="${esc}[m"
 
+dollar="${murasaki}"'$'"${nocolor}"
+
 venv () {
-    if [ -n "$1" ]; then
+    if [ "$1" = '-h' ] || [ "$1" = '--help' ]; then
+        echo 'Usage:' >&2
+        echo "${dollar} venv   ${cyan}# Deactivate current activated venv; or${nocolor}"
+        echo "         ${cyan}# activate .venv, venv, or ~/.venv; or${nocolor}"
+        echo "         ${cyan}# create ~/.venv${nocolor}"
+        echo ''
+        echo "${dollar} venv path       ${cyan}# activate or create venv {path}${nocolor}"
+        echo ''
+        echo "${dollar} venv pipx/name  ${cyan}# activate venv of pipx package {name}${nocolor}"
+        return 1
+
+    elif [ -n "$1" ]; then
         case "$1" in
             pipx/*)
                 if ! command -v pipx >/dev/null 2>&1; then
