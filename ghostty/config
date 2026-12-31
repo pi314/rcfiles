@@ -58,3 +58,5 @@ keybind = cmd+9=text:\x029
 keybind = ctrl+left_bracket=text:\x1b
 keybind = ctrl+i=text:\x09
 keybind = ctrl+m=text:\x0d
+
+keybind = shift+enter=csi:13;2u
